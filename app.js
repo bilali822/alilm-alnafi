@@ -1,7 +1,7 @@
 const SITE_CONFIG = {
   channelUrl: "https://whatsapp.com/channel/0029VbEMy1R7NoZw2ELq6Z37",
   groupUrl: "https://chat.whatsapp.com/EhA7uthN4Xp0moU6m5Fyl8",
-  siteUrl: "https://bilali822.github.io/alilm-alnafi/", // غيّره لدومينك عند النشر ليعمل OG وروابط المشاركة
+  siteUrl: "https://alilm-alnafi.bilalimhmd363.workers.dev/", // غيّره لدومينك عند النشر ليعمل OG وروابط المشاركة
   contactPhone: "96181274729", // اكتب رقمك بصيغة دولية بدون + مثل 961xxxxxxxx ليصلك الاقتراح مباشرة، أو اتركه فارغاً
   contactEmail: "bilalimhmd363@gmail.com",
   stats: {
