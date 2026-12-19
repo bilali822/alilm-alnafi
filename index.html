@@ -295,6 +295,47 @@
     </div>
   </section>
 
+  <section class="section" id="suggest">
+    <div class="container">
+      <h2 class="section-title">شارك فائدة أو نصيحة</h2>
+      <p class="section-sub">عندك فائدة، نصيحة، تصحيح، أو ذكر؟ أرسله للإدارة ليُنشر في القناة أو المجموعة بعد المراجعة.</p>
+      <form class="suggest-form" id="suggestForm" novalidate>
+        <div class="suggest-grid">
+          <div class="form-row">
+            <label for="suggestName">الاسم (اختياري)</label>
+            <input id="suggestName" name="name" type="text" maxlength="60" placeholder="مثال: أبو عبدالله" autocomplete="name" />
+          </div>
+          <div class="form-row">
+            <label for="suggestType">نوع المشاركة</label>
+            <select id="suggestType" name="type">
+              <option value="فائدة">فائدة</option>
+              <option value="نصيحة">نصيحة</option>
+              <option value="تصحيح">تصحيح</option>
+              <option value="اقتراح">اقتراح</option>
+              <option value="ذكر / دعاء">ذكر / دعاء</option>
+              <option value="آية أو حديث">آية أو حديث</option>
+            </select>
+          </div>
+          <div class="form-row suggest-full">
+            <label for="suggestSource">المصدر (إن وجد)</label>
+            <input id="suggestSource" name="source" type="text" maxlength="200" placeholder="مثال: سورة البقرة: 255 — رواه مسلم" />
+          </div>
+          <div class="form-row suggest-full">
+            <label for="suggestText">النص <span class="req">*</span></label>
+            <textarea id="suggestText" name="text" rows="5" maxlength="1000" required placeholder="اكتب الفائدة أو النصيحة هنا..."></textarea>
+            <div class="char-count"><span id="suggestCount">0</span> / 1000</div>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-primary" id="suggestWhatsApp">📲 إرسال عبر واتساب</button>
+          <button type="submit" class="btn btn-secondary">✉️ إرسال عبر البريد</button>
+          <button type="button" class="btn btn-outline btn-small" id="suggestCopy">نسخ النص</button>
+        </div>
+        <p class="note">بإرسالك توافق على أن يُنشر النص في القناة أو المجموعة مع ذكر اسمك (إن أدخلته). المساهمات تُراجع قبل النشر.</p>
+      </form>
+    </div>
+  </section>
+
   <section class="section" id="faq">
     <div class="container">
       <h2 class="section-title">أسئلة شائعة</h2>

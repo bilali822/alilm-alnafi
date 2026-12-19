@@ -736,3 +736,81 @@ if (document.readyState === "loading") {
 } else {
   initFeaturePack2();
 }
+
+/* ==== SUGGEST FORM ==== */
+function initSuggest() {
+  const form = document.getElementById("suggestForm");
+  if (!form) return;
+  const nameEl = document.getElementById("suggestName");
+  const typeEl = document.getElementById("suggestType");
+  const sourceEl = document.getElementById("suggestSource");
+  const textEl = document.getElementById("suggestText");
+  const countEl = document.getElementById("suggestCount");
+
+  function updateCount() {
+    if (countEl) countEl.textContent = textEl.value.length;
+  }
+  textEl.addEventListener("input", updateCount);
+  updateCount();
+
+  function buildMessage() {
+    const name = (nameEl.value || "").trim() || "عضو كريم";
+    const type = typeEl.value;
+    const source = (sourceEl.value || "").trim();
+    const text = (textEl.value || "").trim();
+    if (!text) {
+      if (typeof toast === "function") toast("اكتب النص أولاً");
+      return null;
+    }
+    let msg = "📌 نوع المشاركة: " + type + "\n";
+    msg += "من: " + name + "\n";
+    msg += "────────────\n\n";
+    msg += text + "\n";
+    if (source) msg += "\n📚 المصدر: " + source + "\n";
+    msg += "\n— أُرسل عبر موقع العلم النافع";
+    return msg;
+  }
+
+  const waBtn = document.getElementById("suggestWhatsApp");
+  if (waBtn) {
+    waBtn.addEventListener("click", () => {
+      const msg = buildMessage();
+      if (!msg) return;
+      const phone = (SITE_CONFIG.contactPhone || "").replace(/[^\d]/g, "");
+      const url = phone
+        ? "https://wa.me/" + phone + "?text=" + encodeURIComponent(msg)
+        : SITE_CONFIG.groupUrl;
+      window.open(url, "_blank");
+      if (typeof toast === "function") toast("أكمل الإرسال من واتساب");
+    });
+  }
+
+  const copyBtn = document.getElementById("suggestCopy");
+  if (copyBtn) {
+    copyBtn.addEventListener("click", async () => {
+      const msg = buildMessage();
+      if (!msg) return;
+      try {
+        await navigator.clipboard.writeText(msg);
+        if (typeof toast === "function") toast("تم نسخ النص");
+      } catch (e) {
+        if (typeof toast === "function") toast("تعذّر النسخ");
+      }
+    });
+  }
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const msg = buildMessage();
+    if (!msg) return;
+    const email = SITE_CONFIG.contactEmail;
+    const subject = "مشاركة من موقع العلم النافع — " + typeEl.value;
+    window.location.href = "mailto:" + email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(msg);
+  });
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initSuggest);
+} else {
+  initSuggest();
+}
