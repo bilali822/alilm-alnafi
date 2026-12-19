@@ -1,4 +1,4 @@
-const CACHE = "alilm-alnafi-v4";
+const CACHE = "alilm-alnafi-v5";
 const ASSETS = [
   "./", "./index.html", "./privacy.html", "./qr-card.html", "./adab.html",
   "./style.css", "./app.js", "./manifest.json", "./logo.svg", "./book-icon.svg",
