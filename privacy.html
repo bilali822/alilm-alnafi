@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>سياسة الخصوصية وإخلاء المسؤولية | العلم النافع</title>
+<link rel="icon" type="image/svg+xml" href="book-icon.svg" />
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <img src="book-icon.svg" alt="العلم النافع" class="brand-icon" />
+      <span>العلمُ النافع</span>
+    </a>
+    <div class="header-actions">
+      <button id="themeToggle" class="icon-btn" aria-label="تبديل الوضع">🌙</button>
+      <a class="btn btn-small btn-outline" href="index.html">العودة للموقع</a>
+    </div>
+  </div>
+</header>
+<main class="section">
+  <div class="container">
+    <h1 class="section-title">سياسة الخصوصية وإخلاء المسؤولية</h1>
+    <div class="card" style="margin-top:16px">
+      <h3>الخصوصية</h3>
+      <p>هذا الموقع موقع تعريفي لقناة ومجموعة «العلم النافع» على واتساب. لا نجمع بيانات شخصية، ولا نطلب تسجيل حساب، ولا نستعمل ملفات تتبع إعلانية.</p>
+      <p>يُستخدم التخزين المحلي في متصفحك (localStorage) فقط لحفظ إعداد الوضع الليلي وتقدّم السبحة الإلكترونية.</p>
+
+      <h3 style="margin-top:16px">روابط خارجية</h3>
+      <p>عند الضغط على أزرار القناة أو المجموعة أو رمز QR يتم تحويلك إلى خدمة واتساب التابعة لشركة Meta، وتخضع لسياسة خصوصية واتساب الخاصة بها.</p>
+
+      <h3 style="margin-top:16px">إخلاء المسؤولية الشرعية</h3>
+      <p>المحتوى المنشور لأغراض التذكير والتعليم والدعوة إلى الخير، وليس بديلاً عن سؤال أهل العلم الموثوقين في الفتاوى والمسائل الخاصة.</p>
+      <p>نسعى إلى ذكر مصادر الآيات والأحاديث، ومع ذلك يبقى التحقق من المصادر مسؤولية القارئ، ونرحب بكل تصحيح موثق عبر قنوات التواصل.</p>
+
+      <h3 style="margin-top:16px">المجموعة</h3>
+      <p>الآراء والمنشورات التي يكتبها الأعضاء داخل مجموعة واتساب تعبّر عن أصحابها ولا تمثل بالضرورة منهج القناة.</p>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>© <span id="year"></span> العلمُ النافع — للتواصل: <a href="https://wa.me/96181274729" target="_blank" rel="noopener" dir="ltr">+96181274729</a> | <a href="mailto:bilalimhmd363@gmail.com" dir="ltr">bilalimhmd363@gmail.com</a></p>
+  </div>
+</footer>
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+(function(){
+  const saved = localStorage.getItem('alilm_theme') || 'light';
+  document.documentElement.setAttribute('data-theme', saved);
+  const btn = document.getElementById('themeToggle');
+  if(btn){
+    btn.textContent = saved === 'dark' ? '☀️' : '🌙';
+    btn.addEventListener('click', ()=>{
+      const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', cur);
+      localStorage.setItem('alilm_theme', cur);
+      btn.textContent = cur === 'dark' ? '☀️' : '🌙';
+    });
+  }
+})();
+</script>
+</body>
+</html>
